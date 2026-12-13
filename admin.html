@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>SIGAP Admin - Dashboard & Laporan</title>
+    <style>
+         :root {
+            --font-scale: 1;
+            --navy: #0b3d67;
+            --navy-deep: #082a47;
+            --blue: #1769c4;
+            --blue-light: #eaf3fc;
+            --ink: #152233;
+            --muted: #51607a;
+            --line: #cfe0f2;
+            --ok: #1a7f4e;
+            --warn: #b9770e;
+            --bad: #b3261e;
+            --info: #1769c4;
+            color-scheme: light;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            font-size: calc(17px * var(--font-scale));
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100%;
+            background: var(--blue-light);
+            color: var(--ink);
+            font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.55;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        
+        h1,
+        h2,
+        h3 {
+            color: var(--navy-deep);
+            line-height: 1.25;
+        }
+        
+        h1 {
+            font-size: 1.6rem;
+            margin: .2rem 0 .6rem;
+        }
+        
+        h2 {
+            font-size: 1.2rem;
+            margin: 1rem 0 .5rem;
+        }
+        
+        p {
+            margin: .4rem 0;
+        }
+        
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--navy);
+            color: #fff;
+            padding: .8rem 1rem;
+            padding-top: calc(.8rem + env(safe-area-inset-top, 0px));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .6rem;
+            flex-wrap: wrap;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+        
+        .brand .dot {
+            background: #ffd166;
+            color: var(--navy-deep);
+            border-radius: 10px;
+            padding: .15rem .5rem;
+            font-size: .82rem;
+        }
+        
+        .top-actions {
+            display: flex;
+            gap: .5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .fontbtns {
+            display: flex;
+            gap: .3rem;
+            background: rgba(255, 255, 255, .12);
+            border-radius: 10px;
+            padding: .2rem;
+        }
+        
+        .fontbtns button {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .fontbtns button:hover {
+            background: rgba(255, 255, 255, .2);
+        }
+        
+        .pill-btn {
+            background: #fff;
+            color: var(--navy);
+            border: none;
+            padding: .5rem .95rem;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: .92rem;
+        }
+        
+        .user-chip {
+            background: rgba(255, 255, 255, .14);
+            padding: .4rem .75rem;
+            border-radius: 999px;
+            font-size: .85rem;
+        }
+        
+        main {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 1.1rem 1rem 3rem;
+        }
+        
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 1.25rem 1.3rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(11, 61, 103, .05);
+        }
+        
+        .lead {
+            color: var(--muted);
+            font-size: .98rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            padding: .9rem 1.2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            min-height: 3rem;
+        }
+        
+        .btn:hover {
+            background: var(--navy);
+        }
+        
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .65rem;
+            margin-top: .75rem;
+        }
+        
+        .btn-row .btn {
+            flex: 1 1 220px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 700;
+            margin: .85rem 0 .35rem;
+            font-size: .98rem;
+            color: var(--navy-deep);
+        }
+        
+        input[type=email],
+        input[type=password] {
+            width: 100%;
+            padding: .75rem .85rem;
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #fff;
+            color: var(--ink);
+        }
+        
+        input:focus {
+            outline: 3px solid #9cc4ef;
+            border-color: var(--blue);
+        }
+        
+        .error-box {
+            background: #fdecea;
+            border: 1px solid #f3b9b2;
+            color: var(--bad);
+            padding: .7rem 1rem;
+            border-radius: 10px;
+            margin-top: .8rem;
+            font-size: .93rem;
+            font-weight: 600;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: .8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-box {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: .9rem;
+            text-align: center;
+        }
+        
+        .stat-box .num {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        
+        .stat-box .lbl {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-top: .2rem;
+        }
+        
+        .bar-row {
+            display: grid;
+            grid-template-columns: 9.5rem 1fr 2.2rem;
+            align-items: center;
+            gap: .6rem;
+            margin-bottom: .55rem;
+            font-size: .9rem;
+        }
+        
+        .bar-track {
+            background: #e7eef8;
+            border-radius: 8px;
+            height: 16px;
+            overflow: hidden;
+        }
+        
+        .bar-fill {
+            background: var(--blue);
+            height: 100%;
+            border-radius: 8px;
+        }
+        
+        .score-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            flex-wrap: wrap;
+        }
+        
+        .score-circle {
+            width: 5.2rem;
+            height: 5.2rem;
+            border-radius: 50%;
+            background: var(--navy);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        
+        .hint {
+            color: var(--muted);
+            font-size: .88rem;
+            margin-top: .3rem;
+        }
+        
+        .back-link {
+            background: none;
+            border: none;
+            color: var(--blue);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: .98rem;
+            padding: .3rem 0;
+            margin-bottom: .5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+        }
+        
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 1.3rem;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: #fff;
+            padding: .75rem 1.2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+            z-index: 50;
+            max-width: 90%;
+            text-align: center;
+        }
+        
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: .82rem;
+            padding: 1.4rem 1rem 2rem;
+        }
+        
+        .auth-box {
+            max-width: 420px;
+            margin: 0 auto;
+        }
+        
+        .demo-box {
+            background: var(--blue-light);
+            border: 1px dashed var(--blue);
+            border-radius: 10px;
+            padding: .75rem 1rem;
+            font-size: .86rem;
+            margin-top: 1rem;
+            color: var(--navy-deep);
+        }
+        
+        .filter-chip {
+            border: 2px solid var(--line);
+            background: #fff;
+            color: var(--navy-deep);
+            padding: .42rem .95rem;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: .88rem;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    <script>
+        (function() {
+            "use strict";
+            var USERS_KEY = "sigap_users_v4",
+                DATA_KEY = "sigap_data_v4",
+                FONT_KEY = "sigap_font_scale";
+            var SESSION_KEY = "sigap_session_admin_v4";
+            var STATUS_LIST = ["Diajukan", "Diverifikasi", "Diproses", "Selesai", "Ditolak"];
+
+            var state = {
+                view: "loginStaff",
+                error: ""
+            };
+
+            function hashPw(pw) {
+                var h = 0;
+                for (var i = 0; i < pw.length; i++) {
+                    h = (h * 31 + pw.charCodeAt(i)) | 0;
+                }
+                return "h" + Math.abs(h).toString(16) + pw.length;
+            }
+
+            function loadUsers() {
+                try {
+                    var raw = localStorage.getItem(USERS_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) {}
+                var seed = [{
+                    id: "u_warga_demo",
+                    nama: "Budi Santoso",
+                    email: "warga@sigap.id",
+                    passwordHash: hashPw("warga123"),
+                    role: "warga"
+                }, {
+                    id: "u_petugas_demo",
+                    nama: "Siti Amina (Petugas Loket)",
+                    email: "petugas@sigap.id",
+                    passwordHash: hashPw("petugas123"),
+                    role: "petugas"
+                }, {
+                    id: "u_admin_demo",
+                    nama: "Kepala Dinas (Admin)",
+                    email: "admin@sigap.id",
+                    passwordHash: hashPw("admin123"),
+                    role: "admin"
+                }];
+                saveUsers(seed);
+                return seed;
+            }
+
+            function saveUsers(u) {
+                try {
+                    localStorage.setItem(USERS_KEY, JSON.stringify(u));
+                } catch (e) {}
+            }
+            var USERS = loadUsers();
+
+            function findUserByEmail(email) {
+                email = (email || "").trim().toLowerCase();
+                return USERS.find(function(u) {
+                    return u.email.toLowerCase() === email;
+                });
+            }
+
+            function getSession() {
+                try {
+                    var raw = localStorage.getItem(SESSION_KEY);
+                    if (!raw) return null;
+                    var uid = JSON.parse(raw).userId;
+                    return USERS.find(function(u) {
+                        return u.id === uid;
+                    }) || null;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function setSession(u) {
+                localStorage.setItem(SESSION_KEY, JSON.stringify({
+                    userId: u.id
+                }));
+                CURRENT_USER = u;
+            }
+
+            function clearSession() {
+                localStorage.removeItem(SESSION_KEY);
+                CURRENT_USER = null;
+            }
+            var CURRENT_USER = getSession();
+
+            function loadData() {
+                try {
+                    var raw = localStorage.getItem(DATA_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) {}
+                return [];
+            }
+            var DATA = loadData();
+
+            function daysBetween(a, b) {
+                return Math.round(((b - a) / 86400000) * 10) / 10;
+            }
+
+            function escapeHtml(s) {
+                return (s || "").replace(/[&<>"]/g, function(c) {
+                    return {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;"
+                    }[c];
+                });
+            }
+
+            function applyFontScale() {
+                var v = localStorage.getItem(FONT_KEY) || "1";
+                document.documentElement.style.setProperty("--font-scale", v);
+            }
+
+            function changeFont(delta) {
+                var cur = parseFloat(localStorage.getItem(FONT_KEY) || "1");
+                var next = Math.min(1.5, Math.max(0.85, Math.round((cur + delta) * 100) / 100));
+                localStorage.setItem(FONT_KEY, String(next));
+                applyFontScale();
+            }
+
+            function showToast(msg) {
+                var old = document.querySelector(".toast");
+                if (old) old.remove();
+                var t = document.createElement("div");
+                t.className = "toast";
+                t.textContent = msg;
+                document.body.appendChild(t);
+                setTimeout(function() {
+                    t.remove();
+                }, 2800);
+            }
+
+            function go(view) {
+                state.view = view;
+                state.error = "";
+                render();
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            }
+
+            function topbar() {
+                return '<div class="topbar"><div class="brand"><span>🏛️ SIGAP</span><span class="dot">Sistem Admin</span></div>' +
+                    '<div class="top-actions"><div class="fontbtns" role="group" aria-label="Ukuran huruf"><button onclick="SIGAP.font(-0.1)" aria-label="Perkecil huruf">A-</button><button onclick="SIGAP.font(0.1)" aria-label="Perbesar huruf">A+</button></div>' +
+                    (CURRENT_USER ? '<span class="user-chip">👋 ' + escapeHtml(CURRENT_USER.nama) + '</span><button class="pill-btn" onclick="SIGAP.logout()">Keluar</button>' : '') +
+                    '</div></div>';
+            }
+
+            function errorBox() {
+                return state.error ? '<div class="error-box">⚠️ ' + escapeHtml(state.error) + '</div>' : '';
+            }
+
+            function renderLoginStaff() {
+                return '<main><div class="card auth-box"><h1>Masuk sebagai Admin</h1><p class="lead">Sistem Laporan & Statistik Layanan (SIGAP).</p>' +
+                    '<p class="hint">Akun dibuat oleh admin instansi, bukan melalui pendaftaran mandiri.</p>' +
+                    '<label for="ls-email">Email</label><input type="email" id="ls-email" placeholder="nama@instansi.id">' +
+                    '<label for="ls-pw">Kata Sandi</label><input type="password" id="ls-pw" placeholder="••••••••">' + errorBox() +
+                    '<div class="btn-row"><button class="btn" onclick="SIGAP.loginStaff()">Masuk</button></div>' +
+                    '<div class="demo-box">💡 Akun demo: admin@sigap.id / admin123</div></div></main>';
+            }
+
+            function renderAdmin() {
+                DATA = loadData();
+                var total = DATA.length;
+                var perStatus = {};
+                STATUS_LIST.forEach(function(s) {
+                    perStatus[s] = 0;
+                });
+                DATA.forEach(function(d) {
+                    perStatus[d.status] = (perStatus[d.status] || 0) + 1;
+                });
+                var perJenis = {};
+                DATA.forEach(function(d) {
+                    perJenis[d.jenis] = (perJenis[d.jenis] || 0) + 1;
+                });
+                var selesaiList = DATA.filter(function(d) {
+                    return d.selesaiAt;
+                });
+                var rataHari = 0;
+                if (selesaiList.length) {
+                    var sum = selesaiList.reduce(function(a, d) {
+                        return a + daysBetween(d.createdAt, d.selesaiAt);
+                    }, 0);
+                    rataHari = Math.round((sum / selesaiList.length) * 10) / 10;
+                }
+                var selesaiPct = total ? Math.round((perStatus["Selesai"] / total) * 1000) / 10 : 0;
+                var skor = Math.min(5, Math.round(((selesaiPct / 100 * 3) + (rataHari && rataHari <= 3 ? 1 : 0.5) + 1) * 100) / 100);
+                var predikat = skor >= 4.2 ? "Memuaskan" : skor >= 3.5 ? "Sangat Baik" : skor >= 2.6 ? "Baik" : skor >= 1.8 ? "Cukup" : "Kurang";
+                var maxStatus = Math.max.apply(null, Object.values(perStatus).concat([1]));
+                var maxJenis = Math.max.apply(null, Object.values(perJenis).concat([1]));
+                var jumlahWarga = USERS.filter(function(u) {
+                    return u.role === "warga";
+                }).length;
+
+                var html = '<main><h1>Dashboard Admin</h1><p class="lead">Ringkasan kinerja layanan untuk mendukung pengambilan keputusan.</p>';
+                html += '<button class="filter-chip" onclick="SIGAP.refresh()">🔄 Muat Ulang Data</button>';
+                html += '<div class="stat-grid"><div class="stat-box"><div class="num">' + total + '</div><div class="lbl">Total Layanan</div></div>' +
+                    '<div class="stat-box"><div class="num">' + selesaiPct + '%</div><div class="lbl">Tingkat Penyelesaian</div></div>' +
+                    '<div class="stat-box"><div class="num">' + rataHari + '</div><div class="lbl">Rata-rata Hari Selesai</div></div>' +
+                    '<div class="stat-box"><div class="num">' + jumlahWarga + '</div><div class="lbl">Warga Terdaftar</div></div></div>';
+                html += '<div class="card"><h2>Distribusi Status Layanan</h2>';
+                STATUS_LIST.forEach(function(s) {
+                    var v = perStatus[s] || 0;
+                    html += '<div class="bar-row"><div>' + s + '</div><div class="bar-track"><div class="bar-fill" style="width:' + (v / maxStatus * 100) + '%"></div></div><div>' + v + '</div></div>';
+                });
+                html += '</div>';
+                html += '<div class="card"><h2>Distribusi Jenis Layanan</h2>';
+                Object.keys(perJenis).forEach(function(j) {
+                    var v = perJenis[j];
+                    html += '<div class="bar-row"><div>' + j + '</div><div class="bar-track"><div class="bar-fill" style="width:' + (v / maxJenis * 100) + '%"></div></div><div>' + v + '</div></div>';
+                });
+                html += '</div>';
+                html += '<div class="card score-wrap"><div class="score-circle">' + skor + '</div><div><h2 style="margin:0 0 .2rem;">Indeks Kematangan Layanan</h2>' +
+                    '<p class="hint" style="margin:0;">Predikat: <b>' + predikat + '</b> — dihitung dari persentase penyelesaian & kecepatan layanan.</p></div></div></main>';
+                return html;
+            }
+
+            function render() {
+                if (state.view === "adminHome" && (!CURRENT_USER || CURRENT_USER.role !== "admin")) state.view = "loginStaff";
+                var html = topbar();
+                if (state.view === "loginStaff") html += renderLoginStaff();
+                else if (state.view === "adminHome") html += renderAdmin();
+                html += '<footer>SIGAP — Sistem Admin. Bagian dari Tugas Sistem Informasi Manajemen (E-Government G2C).</footer>';
+                document.getElementById("app").innerHTML = html;
+            }
+
+            var SIGAP = {
+                go: go,
+                font: changeFont,
+                refresh: function() {
+                    showToast("Data diperbarui.");
+                    render();
+                },
+                loginStaff: function() {
+                    var email = document.getElementById("ls-email").value,
+                        pw = document.getElementById("ls-pw").value;
+                    var u = findUserByEmail(email);
+                    if (!u || u.role !== "admin" || u.passwordHash !== hashPw(pw)) {
+                        state.error = "Email atau kata sandi salah, atau akun ini bukan akun admin.";
+                        render();
+                        return;
+                    }
+                    setSession(u);
+                    showToast("Selamat datang, " + u.nama + "!");
+                    go("adminHome");
+                },
+                logout: function() {
+                    clearSession();
+                    showToast("Anda telah keluar.");
+                    go("loginStaff");
+                }
+            };
+            window.SIGAP = SIGAP;
+            applyFontScale();
+            if (CURRENT_USER) state.view = "adminHome";
+            render();
+        })();
+    </script>
+</body>
+
+</html>

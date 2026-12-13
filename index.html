@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SIGAP - Layanan Permohonan & Pengaduan Warga</title>
+    <style>
+         :root {
+            --font-scale: 1;
+            --navy: #0b3d67;
+            --deep: #082a47;
+            --blue: #1769c4;
+            --pale: #eaf3fc;
+            --ink: #152233;
+            --muted: #51607a;
+            --line: #cfe0f2;
+            --yellow: #ffd166
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html {
+            font-size: calc(17px * var(--font-scale));
+            scroll-behavior: smooth
+        }
+        
+        body {
+            margin: 0;
+            background: var(--pale);
+            color: var(--ink);
+            font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.55
+        }
+        
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.1rem
+        }
+        
+        header {
+            background: var(--navy);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10
+        }
+        
+        header .wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: .5rem;
+            padding-top: .7rem;
+            padding-bottom: .7rem
+        }
+        
+        .brand {
+            font-weight: 800;
+            font-size: 1.15rem
+        }
+        
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: .5rem
+        }
+        
+        .actions>button {
+            background: none;
+            border: 0;
+            color: #fff;
+            font: 700 .95rem inherit;
+            cursor: pointer;
+            padding: .45rem;
+            border-radius: 8px
+        }
+        
+        details {
+            position: relative
+        }
+        
+        summary {
+            list-style: none;
+            cursor: pointer;
+            background: #fff;
+            color: var(--navy);
+            font-weight: 700;
+            padding: .45rem 1.1rem;
+            border-radius: 999px
+        }
+        
+        summary::-webkit-details-marker {
+            display: none
+        }
+        
+        .menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + .5rem);
+            width: 15rem;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: .35rem;
+            box-shadow: 0 10px 30px rgba(8, 42, 71, .2)
+        }
+        
+        .menu a {
+            display: block;
+            padding: .6rem .75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--deep);
+            font-weight: 700
+        }
+        
+        .menu small {
+            display: block;
+            color: var(--muted);
+            font-weight: 400
+        }
+        
+        .menu a:hover {
+            background: var(--pale)
+        }
+        
+        :focus-visible {
+            outline: 3px solid var(--yellow);
+            outline-offset: 2px
+        }
+        
+        .hero {
+            background: var(--navy);
+            color: #fff;
+            padding: 2.5rem 0 3rem
+        }
+        
+        .hero .wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center
+        }
+        
+        h1 {
+            font-size: 2.4rem;
+            line-height: 1.15;
+            margin: 0 0 .8rem
+        }
+        
+        .hero p {
+            color: #d5e6f7;
+            margin: 0 0 1.2rem
+        }
+        
+        .hero a {
+            color: var(--yellow);
+            font-weight: 700
+        }
+        
+        .checker {
+            background: #fff;
+            color: var(--ink);
+            border-radius: 16px;
+            padding: 1.3rem;
+            border-top: 8px solid var(--yellow)
+        }
+        
+        .checker h2 {
+            margin: 0 0 .5rem;
+            font-size: 1.2rem
+        }
+        
+        label {
+            display: block;
+            font-weight: 700;
+            margin: .6rem 0 .25rem
+        }
+        
+        select {
+            width: 100%;
+            padding: .65rem;
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            font: inherit;
+            background: #fff;
+            color: var(--ink)
+        }
+        
+        #docs {
+            padding-left: 1.2rem;
+            margin: 1rem 0 0
+        }
+        
+        #docs li {
+            margin-bottom: .35rem
+        }
+        
+        #docs small {
+            color: var(--muted)
+        }
+        
+        section {
+            padding-top: 2.5rem;
+            scroll-margin-top: 3.5rem
+        }
+        
+        h2 {
+            color: var(--deep);
+            line-height: 1.25;
+            margin: 0 0 1rem
+        }
+        
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem
+        }
+        
+        .box {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 1.2rem
+        }
+        
+        .box h3 {
+            margin: 0 0 .4rem;
+            color: var(--navy)
+        }
+        
+        .box p,
+        .box ul {
+            margin: .3rem 0
+        }
+        
+        .steps {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            counter-reset: s
+        }
+        
+        .steps li {
+            counter-increment: s;
+            border-top: 4px solid var(--blue);
+            padding: .8rem 1rem 0 0
+        }
+        
+        .steps li::before {
+            content: counter(s) ". ";
+            font-weight: 800;
+            color: var(--blue)
+        }
+        
+        .steps b {
+            color: var(--deep)
+        }
+        
+        .steps p {
+            margin: .3rem 0;
+            color: var(--muted)
+        }
+        
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: .82rem;
+            padding: 3rem 1rem 2rem
+        }
+        
+        @media(max-width:760px) {
+            .hero .wrap,
+            .two {
+                grid-template-columns: 1fr
+            }
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 1rem
+            }
+            h1 {
+                font-size: 1.9rem
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <div class="brand">🏛️ SIGAP</div>
+            <div class="actions">
+                <button onclick="font(-0.1)" aria-label="Perkecil huruf">A-</button>
+                <button onclick="font(0.1)" aria-label="Perbesar huruf">A+</button>
+                <details id="login">
+                    <summary>Masuk</summary>
+                    <nav class="menu" aria-label="Pilih jenis akun">
+                        <a href="warga.html">Warga<small>Ajukan dan pantau layanan</small></a>
+                        <a href="petugas.html">Petugas<small>Verifikasi dan proses berkas</small></a>
+                        <a href="admin.html">Admin<small>Laporan dan statistik</small></a>
+                    </nav>
+                </details>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="wrap">
+                <div>
+                    <h1>Urus dokumen dan sampaikan pengaduan secara online</h1>
+                    <p>Siapkan berkas, kirim dari rumah, lalu pantau statusnya sampai selesai.</p>
+                    <a href="#alur">Lihat cara pengajuan</a>
+                </div>
+                <div class="checker">
+                    <h2>Cek dokumen yang perlu disiapkan</h2>
+                    <label for="jenis">Jenis layanan</label><select id="jenis"></select>
+                    <div id="wrapAlasan"><label for="alasan">Alasan pengajuan</label><select id="alasan"></select></div>
+                    <ul id="docs" aria-live="polite"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="wrap">
+            <section>
+                <h2>Layanan SIGAP</h2>
+                <div class="two">
+                    <div class="box">
+                        <h3>📄 Permohonan administrasi</h3>
+                        <ul>
+                            <li>KTP</li>
+                            <li>Kartu Keluarga (KK)</li>
+                            <li>Surat Keterangan Domisili</li>
+                            <li>Akta Kelahiran</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h3>📢 Pengaduan warga</h3>
+                        <p>Laporkan masalah berikut, bisa disertai foto:</p>
+                        <ul>
+                            <li>Infrastruktur jalan atau lampu</li>
+                            <li>Pelayanan petugas</li>
+                            <li>Kebersihan lingkungan</li>
+                            <li>Masalah lainnya</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <section id="alur">
+                <h2>Cara pengajuan</h2>
+                <ol class="steps">
+                    <li><b>Masuk atau daftar</b>
+                        <p>Pilih Masuk di kanan atas, lalu Warga.</p>
+                    </li>
+                    <li><b>Isi dan unggah</b>
+                        <p>Pilih layanan dan lampirkan dokumen persyaratan.</p>
+                    </li>
+                    <li><b>Diperiksa petugas</b>
+                        <p>Berkas diverifikasi. Jika ada catatan, Anda bisa membacanya.</p>
+                    </li>
+                    <li><b>Pantau status</b>
+                        <p>Diajukan, diverifikasi, diproses, hingga selesai atau ditolak.</p>
+                    </li>
+                </ol>
+            </section>
+        </div>
+    </main>
+    <footer>SIGAP. Bagian dari Tugas Sistem Informasi Manajemen (E-Government G2C).</footer>
+
+    <script>
+        var KK = "Fotokopi Kartu Keluarga (KK)",
+            POLISI = "Surat Keterangan Kehilangan dari Kepolisian";
+        // Samakan dengan DOC_CONFIG di warga.html. Tanda * = opsional.
+        var DATA = {
+            "KTP": {
+                "Baru (usia 17 tahun)": [KK],
+                "Hilang": [POLISI, KK],
+                "Rusak": [KK, "*Foto KTP yang rusak"]
+            },
+            "Kartu Keluarga (KK)": {
+                "Perubahan Data (Tambah/Kurang Anggota)": ["Fotokopi KTP Kepala Keluarga", "Dokumen pendukung (Akta Lahir/Nikah/Cerai sesuai perubahan)"],
+                "Hilang": [POLISI],
+                "Rusak": ["Foto/scan KK lama yang rusak"]
+            },
+            "Surat Keterangan Domisili": {
+                "": ["Fotokopi KTP", KK, "Surat Pengantar RT/RW"]
+            },
+            "Akta Kelahiran": {
+                "": ["Surat Keterangan Lahir dari Rumah Sakit/Bidan", "Fotokopi KK Orang Tua", "Fotokopi KTP Orang Tua", "*Fotokopi Buku Nikah Orang Tua"]
+            }
+        };
+        var $ = function(id) {
+            return document.getElementById(id)
+        };
+
+        function isi(el, list) {
+            el.innerHTML = list.map(function(x) {
+                return "<option>" + x + "</option>"
+            }).join("")
+        }
+
+        function tampil() {
+            $("docs").innerHTML = DATA[$("jenis").value][$("alasan").value].map(function(d) {
+                return d[0] === "*" ? "<li>" + d.slice(1) + " <small>(opsional)</small></li>" : "<li>" + d + "</li>"
+            }).join("");
+        }
+
+        function ganti() {
+            var keys = Object.keys(DATA[$("jenis").value]);
+            isi($("alasan"), keys);
+            $("alasan").options[0].value = keys[0];
+            $("wrapAlasan").hidden = keys[0] === "";
+            tampil();
+        }
+        isi($("jenis"), Object.keys(DATA));
+        $("jenis").onchange = ganti;
+        $("alasan").onchange = tampil;
+        ganti();
+
+        function skala() {
+            try {
+                return parseFloat(localStorage.getItem("sigap_font_scale") || "1")
+            } catch (e) {
+                return 1
+            }
+        }
+        var s = skala();
+
+        function terapkan() {
+            document.documentElement.style.setProperty("--font-scale", s)
+        }
+
+        function font(d) {
+            s = Math.min(1.5, Math.max(.85, Math.round((s + d) * 100) / 100));
+            try {
+                localStorage.setItem("sigap_font_scale", s)
+            } catch (e) {}
+            terapkan()
+        }
+        terapkan();
+        document.addEventListener("click", function(e) {
+            if (!$("login").contains(e.target)) $("login").open = false
+        });
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") $("login").open = false
+        });
+    </script>
+</body>
+
+</html>

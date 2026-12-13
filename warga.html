@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>SIGAP Warga - Layanan Permohonan & Pengaduan</title>
+    <style>
+         :root {
+            --font-scale: 1;
+            --navy: #0b3d67;
+            --navy-deep: #082a47;
+            --blue: #1769c4;
+            --blue-light: #eaf3fc;
+            --ink: #152233;
+            --muted: #51607a;
+            --line: #cfe0f2;
+            --ok: #1a7f4e;
+            --warn: #b9770e;
+            --bad: #b3261e;
+            --info: #1769c4;
+            color-scheme: light;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            font-size: calc(17px * var(--font-scale));
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100%;
+            background: var(--blue-light);
+            color: var(--ink);
+            font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.55;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        
+        h1,
+        h2,
+        h3 {
+            color: var(--navy-deep);
+            line-height: 1.25;
+        }
+        
+        h1 {
+            font-size: 1.6rem;
+            margin: .2rem 0 .6rem;
+        }
+        
+        h2 {
+            font-size: 1.2rem;
+            margin: 1rem 0 .5rem;
+        }
+        
+        p {
+            margin: .4rem 0;
+        }
+        
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--navy);
+            color: #fff;
+            padding: .8rem 1rem;
+            padding-top: calc(.8rem + env(safe-area-inset-top, 0px));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .6rem;
+            flex-wrap: wrap;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+        
+        .brand .dot {
+            background: #ffd166;
+            color: var(--navy-deep);
+            border-radius: 10px;
+            padding: .15rem .5rem;
+            font-size: .82rem;
+        }
+        
+        .top-actions {
+            display: flex;
+            gap: .5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .fontbtns {
+            display: flex;
+            gap: .3rem;
+            background: rgba(255, 255, 255, .12);
+            border-radius: 10px;
+            padding: .2rem;
+        }
+        
+        .fontbtns button {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            width: 2.1rem;
+            height: 2.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .fontbtns button:hover {
+            background: rgba(255, 255, 255, .2);
+        }
+        
+        .pill-btn {
+            background: #fff;
+            color: var(--navy);
+            border: none;
+            padding: .5rem .95rem;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: .92rem;
+        }
+        
+        .user-chip {
+            background: rgba(255, 255, 255, .14);
+            padding: .4rem .75rem;
+            border-radius: 999px;
+            font-size: .85rem;
+        }
+        
+        main {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 1.1rem 1rem 3rem;
+        }
+        
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 1.25rem 1.3rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(11, 61, 103, .05);
+        }
+        
+        .lead {
+            color: var(--muted);
+            font-size: .98rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            padding: .9rem 1.2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            min-height: 3rem;
+        }
+        
+        .btn:hover {
+            background: var(--navy);
+        }
+        
+        .btn.secondary {
+            background: #fff;
+            color: var(--navy);
+            border: 2px solid var(--blue);
+        }
+        
+        .btn.secondary:hover {
+            background: var(--blue-light);
+        }
+        
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .65rem;
+            margin-top: .75rem;
+        }
+        
+        .btn-row .btn {
+            flex: 1 1 220px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 700;
+            margin: .85rem 0 .35rem;
+            font-size: .98rem;
+            color: var(--navy-deep);
+        }
+        
+        select,
+        textarea,
+        input[type=text],
+        input[type=email],
+        input[type=password] {
+            width: 100%;
+            padding: .75rem .85rem;
+            border: 2px solid var(--line);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #fff;
+            color: var(--ink);
+        }
+        
+        input[type=file] {
+            width: 100%;
+            padding: .5rem;
+            border: 2px dashed var(--line);
+            border-radius: 10px;
+            background: #fbfdff;
+            font-size: .92rem;
+        }
+        
+        select:focus,
+        textarea:focus,
+        input:focus {
+            outline: 3px solid #9cc4ef;
+            border-color: var(--blue);
+        }
+        
+        textarea {
+            min-height: 5.5rem;
+            resize: vertical;
+        }
+        
+        .hint {
+            color: var(--muted);
+            font-size: .88rem;
+            margin-top: .3rem;
+        }
+        
+        .error-box {
+            background: #fdecea;
+            border: 1px solid #f3b9b2;
+            color: var(--bad);
+            padding: .7rem 1rem;
+            border-radius: 10px;
+            margin-top: .8rem;
+            font-size: .93rem;
+            font-weight: 600;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: .8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-box {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: .9rem;
+            text-align: center;
+        }
+        
+        .stat-box .num {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        
+        .stat-box .lbl {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-top: .2rem;
+        }
+        
+        .item {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 1rem 1.1rem;
+            margin-bottom: .8rem;
+            background: #fcfdff;
+        }
+        
+        .item-top {
+            display: flex;
+            justify-content: space-between;
+            gap: .6rem;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        
+        .item h3 {
+            margin: 0 0 .2rem;
+            font-size: 1.05rem;
+        }
+        
+        .item .meta {
+            color: var(--muted);
+            font-size: .85rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: .28rem .7rem;
+            border-radius: 999px;
+            font-size: .82rem;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+        }
+        
+        .b-Diajukan {
+            background: #7c8aa0;
+        }
+        
+        .b-Diverifikasi {
+            background: var(--warn);
+        }
+        
+        .b-Diproses {
+            background: var(--info);
+        }
+        
+        .b-Selesai {
+            background: var(--ok);
+        }
+        
+        .b-Ditolak {
+            background: var(--bad);
+        }
+        
+        .desc {
+            margin-top: .5rem;
+            color: var(--ink);
+        }
+        
+        .note {
+            margin-top: .5rem;
+            background: var(--blue-light);
+            border-radius: 10px;
+            padding: .6rem .8rem;
+            font-size: .9rem;
+        }
+        
+        .empty {
+            color: var(--muted);
+            text-align: center;
+            padding: 1.3rem 0;
+        }
+        
+        .back-link {
+            background: none;
+            border: none;
+            color: var(--blue);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: .98rem;
+            padding: .3rem 0;
+            margin-bottom: .5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+        }
+        
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 1.3rem;
+            transform: translateX(-50%);
+            background: var(--navy);
+            color: #fff;
+            padding: .75rem 1.2rem;
+            border-radius: 12px;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+            z-index: 50;
+            max-width: 90%;
+            text-align: center;
+        }
+        
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: .82rem;
+            padding: 1.4rem 1rem 2rem;
+        }
+        
+        .auth-box {
+            max-width: 420px;
+            margin: 0 auto;
+        }
+        
+        .demo-box {
+            background: var(--blue-light);
+            border: 1px dashed var(--blue);
+            border-radius: 10px;
+            padding: .75rem 1rem;
+            font-size: .86rem;
+            margin-top: 1rem;
+            color: var(--navy-deep);
+        }
+        
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--blue);
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            font-size: .93rem;
+            text-decoration: underline;
+        }
+        
+        .doc-box {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: .75rem .9rem;
+            margin-bottom: .6rem;
+            background: #fff;
+        }
+        
+        .doc-box.req .doc-label::after {
+            content: " (Wajib)";
+            color: var(--bad);
+            font-weight: 700;
+            font-size: .8rem;
+        }
+        
+        .doc-box.opt .doc-label::after {
+            content: " (Opsional)";
+            color: var(--muted);
+            font-weight: 600;
+            font-size: .8rem;
+        }
+        
+        .doc-label {
+            font-weight: 700;
+            font-size: .94rem;
+            color: var(--navy-deep);
+            display: block;
+            margin-bottom: .4rem;
+        }
+        
+        .doc-status {
+            font-size: .85rem;
+            margin-top: .4rem;
+        }
+        
+        .doc-status.ok {
+            color: var(--ok);
+            font-weight: 700;
+        }
+        
+        .doc-thumb {
+            max-width: 140px;
+            max-height: 100px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            margin-top: .4rem;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app"></div>
+    <script>
+        (function() {
+            "use strict";
+            var USERS_KEY = "sigap_users_v4",
+                DATA_KEY = "sigap_data_v4",
+                FONT_KEY = "sigap_font_scale";
+            var SESSION_KEY = "sigap_session_warga_v4";
+
+            var JENIS_PERMOHONAN = ["KTP", "Kartu Keluarga (KK)", "Surat Keterangan Domisili", "Akta Kelahiran"];
+            var KATEGORI_PENGADUAN = ["Infrastruktur Jalan/Lampu", "Pelayanan Petugas", "Kebersihan Lingkungan", "Lainnya"];
+
+            var DOC_CONFIG = {
+                "KTP": {
+                    alasan: ["Baru (usia 17 tahun)", "Hilang", "Rusak"],
+                    docs: {
+                        "Baru (usia 17 tahun)": [{
+                            key: "fc_kk",
+                            label: "Fotokopi Kartu Keluarga (KK)",
+                            required: true
+                        }],
+                        "Hilang": [{
+                            key: "surat_kehilangan",
+                            label: "Surat Keterangan Kehilangan dari Kepolisian",
+                            required: true
+                        }, {
+                            key: "fc_kk",
+                            label: "Fotokopi Kartu Keluarga (KK)",
+                            required: true
+                        }],
+                        "Rusak": [{
+                            key: "fc_kk",
+                            label: "Fotokopi Kartu Keluarga (KK)",
+                            required: true
+                        }, {
+                            key: "foto_rusak",
+                            label: "Foto KTP yang Rusak",
+                            required: false
+                        }]
+                    }
+                },
+                "Kartu Keluarga (KK)": {
+                    alasan: ["Perubahan Data (Tambah/Kurang Anggota)", "Hilang", "Rusak"],
+                    docs: {
+                        "Perubahan Data (Tambah/Kurang Anggota)": [{
+                            key: "fc_ktp",
+                            label: "Fotokopi KTP Kepala Keluarga",
+                            required: true
+                        }, {
+                            key: "dok_pendukung",
+                            label: "Dokumen Pendukung (Akta Lahir/Nikah/Cerai sesuai perubahan)",
+                            required: true
+                        }],
+                        "Hilang": [{
+                            key: "surat_kehilangan",
+                            label: "Surat Keterangan Kehilangan dari Kepolisian",
+                            required: true
+                        }],
+                        "Rusak": [{
+                            key: "kk_lama",
+                            label: "Foto/Scan KK Lama yang Rusak",
+                            required: true
+                        }]
+                    }
+                },
+                "Surat Keterangan Domisili": {
+                    alasan: null,
+                    docs: {
+                        "_default": [{
+                            key: "fc_ktp",
+                            label: "Fotokopi KTP",
+                            required: true
+                        }, {
+                            key: "fc_kk",
+                            label: "Fotokopi Kartu Keluarga (KK)",
+                            required: true
+                        }, {
+                            key: "pengantar_rt",
+                            label: "Surat Pengantar RT/RW",
+                            required: true
+                        }]
+                    }
+                },
+                "Akta Kelahiran": {
+                    alasan: null,
+                    docs: {
+                        "_default": [{
+                            key: "surat_lahir",
+                            label: "Surat Keterangan Lahir dari Rumah Sakit/Bidan",
+                            required: true
+                        }, {
+                            key: "fc_kk_ortu",
+                            label: "Fotokopi KK Orang Tua",
+                            required: true
+                        }, {
+                            key: "fc_ktp_ortu",
+                            label: "Fotokopi KTP Orang Tua",
+                            required: true
+                        }, {
+                            key: "fc_buku_nikah",
+                            label: "Fotokopi Buku Nikah Orang Tua",
+                            required: false
+                        }]
+                    }
+                }
+            };
+
+            function docsFor(jenis, alasan) {
+                var cfg = DOC_CONFIG[jenis];
+                if (!cfg) return [];
+                var key = cfg.alasan ? alasan : "_default";
+                return (cfg.docs[key] || []).slice();
+            }
+
+            var state = {
+                view: "loginWarga",
+                error: ""
+            };
+            var formDocsState = {};
+
+            function hashPw(pw) {
+                var h = 0;
+                for (var i = 0; i < pw.length; i++) {
+                    h = (h * 31 + pw.charCodeAt(i)) | 0;
+                }
+                return "h" + Math.abs(h).toString(16) + pw.length;
+            }
+
+            function loadUsers() {
+                try {
+                    var raw = localStorage.getItem(USERS_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) {}
+                var seed = [{
+                    id: "u_warga_demo",
+                    nama: "Budi Santoso",
+                    email: "warga@sigap.id",
+                    passwordHash: hashPw("warga123"),
+                    role: "warga"
+                }, {
+                    id: "u_petugas_demo",
+                    nama: "Siti Amina (Petugas Loket)",
+                    email: "petugas@sigap.id",
+                    passwordHash: hashPw("petugas123"),
+                    role: "petugas"
+                }, {
+                    id: "u_admin_demo",
+                    nama: "Kepala Dinas (Admin)",
+                    email: "admin@sigap.id",
+                    passwordHash: hashPw("admin123"),
+                    role: "admin"
+                }];
+                saveUsers(seed);
+                return seed;
+            }
+
+            function saveUsers(u) {
+                try {
+                    localStorage.setItem(USERS_KEY, JSON.stringify(u));
+                } catch (e) {}
+            }
+            var USERS = loadUsers();
+
+            function findUserByEmail(email) {
+                email = (email || "").trim().toLowerCase();
+                return USERS.find(function(u) {
+                    return u.email.toLowerCase() === email;
+                });
+            }
+
+            function getSession() {
+                try {
+                    var raw = localStorage.getItem(SESSION_KEY);
+                    if (!raw) return null;
+                    var uid = JSON.parse(raw).userId;
+                    return USERS.find(function(u) {
+                        return u.id === uid;
+                    }) || null;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function setSession(u) {
+                localStorage.setItem(SESSION_KEY, JSON.stringify({
+                    userId: u.id
+                }));
+                CURRENT_USER = u;
+            }
+
+            function clearSession() {
+                localStorage.removeItem(SESSION_KEY);
+                CURRENT_USER = null;
+            }
+            var CURRENT_USER = getSession();
+
+            function loadData() {
+                try {
+                    var raw = localStorage.getItem(DATA_KEY);
+                    if (raw) return JSON.parse(raw);
+                } catch (e) {}
+                return [];
+            }
+
+            function saveData(d) {
+                try {
+                    localStorage.setItem(DATA_KEY, JSON.stringify(d));
+                } catch (e) {}
+            }
+            var DATA = loadData();
+
+            function fmtDate(ts) {
+                var d = new Date(ts);
+                var p = function(n) {
+                    return n < 10 ? "0" + n : n;
+                };
+                return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+            }
+
+            function escapeHtml(s) {
+                return (s || "").replace(/[&<>"]/g, function(c) {
+                    return {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;"
+                    }[c];
+                });
+            }
+
+            function isValidEmail(e) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+            }
+
+            function fmtSize(bytes) {
+                if (bytes < 1024) return bytes + " B";
+                if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+                return Math.round(bytes / 1024 / 1024 * 10) / 10 + " MB";
+            }
+
+            function applyFontScale() {
+                var v = localStorage.getItem(FONT_KEY) || "1";
+                document.documentElement.style.setProperty("--font-scale", v);
+            }
+
+            function changeFont(delta) {
+                var cur = parseFloat(localStorage.getItem(FONT_KEY) || "1");
+                var next = Math.min(1.5, Math.max(0.85, Math.round((cur + delta) * 100) / 100));
+                localStorage.setItem(FONT_KEY, String(next));
+                applyFontScale();
+            }
+
+            function showToast(msg) {
+                var old = document.querySelector(".toast");
+                if (old) old.remove();
+                var t = document.createElement("div");
+                t.className = "toast";
+                t.textContent = msg;
+                document.body.appendChild(t);
+                setTimeout(function() {
+                    t.remove();
+                }, 2800);
+            }
+
+            function go(view) {
+                state.view = view;
+                state.error = "";
+                formDocsState = {};
+                render();
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            }
+
+            function topbar() {
+                return '<div class="topbar"><div class="brand"><span>🏛️ SIGAP</span><span class="dot">Sistem Warga</span></div>' +
+                    '<div class="top-actions"><div class="fontbtns" role="group" aria-label="Ukuran huruf"><button onclick="SIGAP.font(-0.1)" aria-label="Perkecil huruf">A-</button><button onclick="SIGAP.font(0.1)" aria-label="Perbesar huruf">A+</button></div>' +
+                    (CURRENT_USER ? '<span class="user-chip">👋 ' + escapeHtml(CURRENT_USER.nama) + '</span><button class="pill-btn" onclick="SIGAP.logout()">Keluar</button>' : '') +
+                    '</div></div>';
+            }
+
+            function backBtn(view, label) {
+                return '<button class="back-link" onclick="SIGAP.go(\'' + view + '\')">← ' + label + '</button>';
+            }
+
+            function errorBox() {
+                return state.error ? '<div class="error-box">⚠️ ' + escapeHtml(state.error) + '</div>' : '';
+            }
+
+            function renderLoginWarga() {
+                return '<main><div class="card auth-box"><h1>Masuk sebagai Warga</h1><p class="lead">Sistem Layanan Mandiri Warga (SIGAP).</p>' +
+                    '<label for="lw-email">Email</label><input type="email" id="lw-email" placeholder="nama@contoh.id">' +
+                    '<label for="lw-pw">Kata Sandi</label><input type="password" id="lw-pw" placeholder="••••••••">' + errorBox() +
+                    '<div class="btn-row"><button class="btn" onclick="SIGAP.loginWarga()">Masuk</button></div>' +
+                    '<p class="hint" style="text-align:center;margin-top:1rem;">Belum punya akun? <button class="link-btn" onclick="SIGAP.go(\'registerWarga\')">Daftar di sini</button></p>' +
+                    '<div class="demo-box">💡 Akun demo: warga@sigap.id / warga123</div></div></main>';
+            }
+
+            function renderRegisterWarga() {
+                return '<main>' + backBtn("loginWarga", "Kembali ke Login") + '<div class="card auth-box"><h1>Daftar Akun Warga</h1>' +
+                    '<label for="rw-nama">Nama Lengkap</label><input type="text" id="rw-nama" placeholder="Nama sesuai KTP">' +
+                    '<label for="rw-email">Email</label><input type="email" id="rw-email" placeholder="nama@contoh.id">' +
+                    '<label for="rw-pw">Buat Kata Sandi</label><input type="password" id="rw-pw" placeholder="Minimal 4 karakter">' +
+                    '<label for="rw-pw2">Ulangi Kata Sandi</label><input type="password" id="rw-pw2" placeholder="Ketik ulang kata sandi">' + errorBox() +
+                    '<div class="btn-row"><button class="btn" onclick="SIGAP.registerWarga()">Daftar Sekarang</button></div></div></main>';
+            }
+
+            function myData() {
+                return DATA.filter(function(d) {
+                    return d.userId === CURRENT_USER.id;
+                });
+            }
+
+            function renderWargaHome() {
+                DATA = loadData();
+                var mine = myData().slice().sort(function(a, b) {
+                    return b.createdAt - a.createdAt;
+                });
+                var total = mine.length,
+                    selesai = mine.filter(function(d) {
+                        return d.status === "Selesai";
+                    }).length;
+                var proses = mine.filter(function(d) {
+                    return ["Diajukan", "Diverifikasi", "Diproses"].indexOf(d.status) > -1;
+                }).length;
+                var html = '<main><h1>Dashboard Warga</h1><p class="lead">Ajukan permohonan administrasi atau pengaduan, lalu pantau statusnya di sini.</p>';
+                html += '<div class="stat-grid"><div class="stat-box"><div class="num">' + total + '</div><div class="lbl">Total Pengajuan</div></div>' +
+                    '<div class="stat-box"><div class="num">' + proses + '</div><div class="lbl">Sedang Diproses</div></div>' +
+                    '<div class="stat-box"><div class="num">' + selesai + '</div><div class="lbl">Selesai</div></div></div>';
+                html += '<div class="btn-row"><button class="btn" onclick="SIGAP.go(\'formPermohonan\')">📄 Ajukan Permohonan Administrasi</button>' +
+                    '<button class="btn secondary" onclick="SIGAP.go(\'formPengaduan\')">📢 Buat Pengaduan</button></div>';
+                html += '<h2>Riwayat Pengajuan Saya</h2><div class="card">';
+                if (mine.length === 0) {
+                    html += '<div class="empty">Belum ada pengajuan.</div>';
+                } else {
+                    mine.forEach(function(d) {
+                        html += itemCard(d);
+                    });
+                }
+                html += '</div></main>';
+                return html;
+            }
+
+            function itemCard(d) {
+                var html = '<div class="item"><div class="item-top"><div><h3>' + escapeHtml(d.judul) + '</h3>' +
+                    '<div class="meta">' + d.tipe + ' • ' + escapeHtml(d.jenis) + ' • ' + fmtDate(d.createdAt) + '</div></div>' +
+                    '<span class="badge b-' + d.status + '">' + d.status + '</span></div><div class="desc">' + escapeHtml(d.deskripsi) + '</div>';
+                var keys = Object.keys(d.dokumen || {});
+                if (keys.length > 0) {
+                    html += '<div style="margin-top:.6rem;"><b style="font-size:.9rem;color:var(--navy-deep);">Dokumen yang diunggah:</b>';
+                    keys.forEach(function(k) {
+                        var doc = d.dokumen[k];
+                        html += '<div class="doc-status ' + (doc.verified ? "ok" : "") + '">' + (doc.verified ? "✅" : "⏳") + ' ' + escapeHtml(doc.label) + ' — ' + escapeHtml(doc.fileName) + (doc.verified ? " (terverifikasi)" : " (menunggu pemeriksaan)") + '</div>';
+                    });
+                    html += '</div>';
+                }
+                if (d.catatan) {
+                    html += '<div class="note"><b>Informasi dari petugas:</b> ' + escapeHtml(d.catatan) + '</div>';
+                }
+                html += '</div>';
+                return html;
+            }
+
+            function renderFormPermohonan() {
+                var html = '<main>' + backBtn("wargaHome", "Kembali ke Dashboard") + '<div class="card">';
+                html += '<h1>Ajukan Permohonan Administrasi</h1><p class="lead">Lengkapi data dan unggah dokumen persyaratan, sama seperti proses di Kantor Dukcapil/Kecamatan.</p>';
+                html += '<label for="f-jenis">Jenis Layanan</label><select id="f-jenis" onchange="SIGAP.onJenisChange()">' + JENIS_PERMOHONAN.map(function(j) {
+                    return '<option>' + j + '</option>';
+                }).join('') + '</select>';
+                html += '<div id="alasan-wrap"></div><div id="docs-section"></div>';
+                html += '<label for="f-ket">Keterangan Tambahan</label><textarea id="f-ket" placeholder="Contoh: mohon diproses secepatnya, akan digunakan untuk keperluan kerja."></textarea>';
+                html += '<div id="submit-error"></div>';
+                html += '<div class="btn-row"><button class="btn" onclick="SIGAP.submitPermohonan()">📨 Kirim Permohonan</button></div></div></main>';
+                return html;
+            }
+
+            function renderAlasanWrap(jenis) {
+                var cfg = DOC_CONFIG[jenis];
+                if (!cfg || !cfg.alasan) return "";
+                return '<label for="f-alasan">Alasan Pengajuan</label><select id="f-alasan" onchange="SIGAP.onAlasanChange()">' + cfg.alasan.map(function(a) {
+                    return '<option>' + a + '</option>';
+                }).join('') + '</select>';
+            }
+
+            function renderDocsSection(jenis, alasan) {
+                var docs = docsFor(jenis, alasan);
+                if (docs.length === 0) return '<p class="hint">Tidak ada dokumen tambahan yang diperlukan untuk layanan ini.</p>';
+                var html = '<label style="margin-bottom:.3rem;">Dokumen Persyaratan</label>';
+                docs.forEach(function(d) {
+                    html += '<div class="doc-box ' + (d.required ? "req" : "opt") + '"><span class="doc-label">' + escapeHtml(d.label) + '</span>' +
+                        '<input type="file" accept="image/*,.pdf" onchange="SIGAP.onFileSelected(\'' + d.key + '\',\'' + escapeHtml(d.label) + '\',' + (d.required ? "true" : "false") + ',this)">' +
+                        '<div id="docstatus-' + d.key + '" class="doc-status">Belum ada file dipilih.</div></div>';
+                });
+                return html;
+            }
+
+            function currentJenis() {
+                var el = document.getElementById("f-jenis");
+                return el ? el.value : JENIS_PERMOHONAN[0];
+            }
+
+            function currentAlasan() {
+                var el = document.getElementById("f-alasan");
+                return el ? el.value : null;
+            }
+
+            function renderFormPengaduan() {
+                var html = '<main>' + backBtn("wargaHome", "Kembali ke Dashboard") + '<div class="card">';
+                html += '<h1>Buat Pengaduan</h1><p class="lead">Terinspirasi fitur pengaduan JAKI — sebagai wujud partisipasi warga.</p>';
+                html += '<label for="p-kat">Kategori</label><select id="p-kat">' + KATEGORI_PENGADUAN.map(function(k) {
+                    return '<option>' + k + '</option>';
+                }).join('') + '</select>';
+                html += '<label for="p-judul">Judul Singkat</label><input type="text" id="p-judul" placeholder="Contoh: Lampu jalan mati">';
+                html += '<label for="p-desk">Ceritakan Masalahnya</label><textarea id="p-desk" placeholder="Jelaskan lokasi dan kondisi masalahnya."></textarea>';
+                html += '<label for="p-foto">Lampiran Foto (opsional)</label><input type="file" id="p-foto" accept="image/*">';
+                html += '<div class="btn-row"><button class="btn" onclick="SIGAP.submitPengaduan()">📨 Kirim Pengaduan</button></div></div></main>';
+                return html;
+            }
+
+            function render() {
+                if (["wargaHome", "formPermohonan", "formPengaduan"].indexOf(state.view) > -1 && !CURRENT_USER) state.view = "loginWarga";
+                var html = topbar();
+                if (state.view === "loginWarga") html += renderLoginWarga();
+                else if (state.view === "registerWarga") html += renderRegisterWarga();
+                else if (state.view === "wargaHome") html += renderWargaHome();
+                else if (state.view === "formPermohonan") html += renderFormPermohonan();
+                else if (state.view === "formPengaduan") html += renderFormPengaduan();
+                html += '<footer>SIGAP — Sistem Warga. Bagian dari Tugas Sistem Informasi Manajemen (E-Government G2C).</footer>';
+                document.getElementById("app").innerHTML = html;
+                if (state.view === "formPermohonan") {
+                    document.getElementById("alasan-wrap").innerHTML = renderAlasanWrap(currentJenis());
+                    document.getElementById("docs-section").innerHTML = renderDocsSection(currentJenis(), currentAlasan());
+                }
+            }
+
+            var SIGAP = {
+                go: go,
+                font: changeFont,
+                onJenisChange: function() {
+                    formDocsState = {};
+                    document.getElementById("alasan-wrap").innerHTML = renderAlasanWrap(currentJenis());
+                    document.getElementById("docs-section").innerHTML = renderDocsSection(currentJenis(), currentAlasan());
+                },
+                onAlasanChange: function() {
+                    formDocsState = {};
+                    document.getElementById("docs-section").innerHTML = renderDocsSection(currentJenis(), currentAlasan());
+                },
+                onFileSelected: function(key, label, required, inputEl) {
+                    var file = inputEl.files && inputEl.files[0];
+                    var statusEl = document.getElementById("docstatus-" + key);
+                    if (!file) {
+                        delete formDocsState[key];
+                        if (statusEl) statusEl.textContent = "Belum ada file dipilih.";
+                        return;
+                    }
+                    var entry = {
+                        label: label,
+                        required: required,
+                        fileName: file.name,
+                        fileSize: file.size,
+                        mime: file.type,
+                        dataUrl: null,
+                        verified: false
+                    };
+                    formDocsState[key] = entry;
+                    if (statusEl) statusEl.innerHTML = "⏳ Membaca file...";
+                    if (file.size <= 800 * 1024 && typeof FileReader !== "undefined") {
+                        var reader = new FileReader();
+                        reader.onload = function(e) {
+                            entry.dataUrl = e.target.result;
+                            if (statusEl) statusEl.innerHTML = "✅ " + escapeHtml(file.name) + " (" + fmtSize(file.size) + ")" + (entry.mime && entry.mime.indexOf("image/") === 0 ? '<br><img class="doc-thumb" src="' + entry.dataUrl + '">' : "");
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        if (statusEl) statusEl.innerHTML = "✅ " + escapeHtml(file.name) + " (" + fmtSize(file.size) + ") — pratinjau tidak tersedia untuk file berukuran besar.";
+                    }
+                },
+                loginWarga: function() {
+                    var email = document.getElementById("lw-email").value,
+                        pw = document.getElementById("lw-pw").value;
+                    var u = findUserByEmail(email);
+                    if (!u || u.role !== "warga" || u.passwordHash !== hashPw(pw)) {
+                        state.error = "Email atau kata sandi salah, atau akun ini bukan akun warga.";
+                        render();
+                        return;
+                    }
+                    setSession(u);
+                    showToast("Selamat datang, " + u.nama + "!");
+                    go("wargaHome");
+                },
+                registerWarga: function() {
+                    var nama = document.getElementById("rw-nama").value.trim(),
+                        email = document.getElementById("rw-email").value.trim();
+                    var pw = document.getElementById("rw-pw").value,
+                        pw2 = document.getElementById("rw-pw2").value;
+                    if (!nama || !email) {
+                        state.error = "Nama dan email wajib diisi.";
+                        render();
+                        return;
+                    }
+                    if (!isValidEmail(email)) {
+                        state.error = "Format email tidak valid.";
+                        render();
+                        return;
+                    }
+                    if (pw.length < 4) {
+                        state.error = "Kata sandi minimal 4 karakter.";
+                        render();
+                        return;
+                    }
+                    if (pw !== pw2) {
+                        state.error = "Konfirmasi kata sandi tidak sama.";
+                        render();
+                        return;
+                    }
+                    if (findUserByEmail(email)) {
+                        state.error = "Email sudah terdaftar. Silakan masuk.";
+                        render();
+                        return;
+                    }
+                    var u = {
+                        id: "u_" + Date.now(),
+                        nama: nama,
+                        email: email,
+                        passwordHash: hashPw(pw),
+                        role: "warga"
+                    };
+                    USERS.push(u);
+                    saveUsers(USERS);
+                    setSession(u);
+                    showToast("Pendaftaran berhasil! Selamat datang, " + nama + ".");
+                    go("wargaHome");
+                },
+                logout: function() {
+                    clearSession();
+                    showToast("Anda telah keluar.");
+                    go("loginWarga");
+                },
+                submitPermohonan: function() {
+                    var jenis = currentJenis(),
+                        alasan = currentAlasan();
+                    var ket = document.getElementById("f-ket").value.trim();
+                    var required = docsFor(jenis, alasan).filter(function(d) {
+                        return d.required;
+                    });
+                    var missing = required.filter(function(d) {
+                        return !formDocsState[d.key];
+                    });
+                    if (missing.length > 0) {
+                        document.getElementById("submit-error").innerHTML = '<div class="error-box">⚠️ Mohon unggah dokumen wajib berikut: ' + missing.map(function(d) {
+                            return escapeHtml(d.label);
+                        }).join(", ") + '</div>';
+                        return;
+                    }
+                    DATA = loadData();
+                    var now = Date.now();
+                    var docs = {};
+                    docsFor(jenis, alasan).forEach(function(d) {
+                        if (formDocsState[d.key]) docs[d.key] = formDocsState[d.key];
+                    });
+                    DATA.unshift({
+                        id: Math.random().toString(36).slice(2) + now,
+                        userId: CURRENT_USER.id,
+                        namaWarga: CURRENT_USER.nama,
+                        tipe: "Permohonan Administrasi",
+                        jenis: jenis,
+                        alasan: alasan,
+                        judul: "Permohonan " + jenis + (alasan ? " (" + alasan + ")" : ""),
+                        deskripsi: ket || "(Tidak ada keterangan tambahan)",
+                        dokumen: docs,
+                        status: "Diajukan",
+                        catatan: "",
+                        createdAt: now,
+                        updatedAt: now,
+                        selesaiAt: null
+                    });
+                    saveData(DATA);
+                    showToast("Permohonan berhasil diajukan!");
+                    go("wargaHome");
+                },
+                submitPengaduan: function() {
+                    var kat = document.getElementById("p-kat").value,
+                        judul = document.getElementById("p-judul").value.trim(),
+                        desk = document.getElementById("p-desk").value.trim();
+                    if (!judul || !desk) {
+                        showToast("Mohon isi judul dan deskripsi pengaduan.");
+                        return;
+                    }
+                    var fotoInput = document.getElementById("p-foto");
+                    var now = Date.now();
+                    DATA = loadData();
+                    var rec = {
+                        id: Math.random().toString(36).slice(2) + now,
+                        userId: CURRENT_USER.id,
+                        namaWarga: CURRENT_USER.nama,
+                        tipe: "Pengaduan",
+                        jenis: kat,
+                        alasan: null,
+                        judul: judul,
+                        deskripsi: desk,
+                        dokumen: {},
+                        status: "Diajukan",
+                        catatan: "",
+                        createdAt: now,
+                        updatedAt: now,
+                        selesaiAt: null
+                    };
+                    var file = fotoInput && fotoInput.files && fotoInput.files[0];
+
+                    function finish() {
+                        DATA.unshift(rec);
+                        saveData(DATA);
+                        showToast("Pengaduan berhasil dikirim!");
+                        go("wargaHome");
+                    }
+                    if (file && file.size <= 800 * 1024 && typeof FileReader !== "undefined") {
+                        var reader = new FileReader();
+                        reader.onload = function(e) {
+                            rec.dokumen["lampiran_foto"] = {
+                                label: "Lampiran Foto",
+                                required: false,
+                                fileName: file.name,
+                                fileSize: file.size,
+                                mime: file.type,
+                                dataUrl: e.target.result,
+                                verified: false
+                            };
+                            finish();
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        finish();
+                    }
+                }
+            };
+            window.SIGAP = SIGAP;
+            applyFontScale();
+            if (CURRENT_USER) state.view = "wargaHome";
+            render();
+        })();
+    </script>
+</body>
+
+</html>
